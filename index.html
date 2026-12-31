@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Independent reviews of Tonies for the Toniebox.">
+  <title>Tonies reviews</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Tonies reviews</h1>
+      <p>What each Tonie is like to listen to on the Toniebox, and which ages it suits.</p>
+      <a class="button light" href="#write">Write a review</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="example-note" hidden>The reviews marked “Example” are placeholders, not reviews of real Tonies.</p>
+
+    <form id="controls" role="search">
+      <div class="field grow">
+        <label for="search">Search</label>
+        <input id="search" type="search" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type"><option value="">All types</option></select>
+      </div>
+      <div class="field">
+        <label for="age">Child's age</label>
+        <select id="age">
+          <option value="">Any age</option>
+          <option>1</option><option>2</option>
+          <option>3</option><option>4</option><option>5</option><option>6</option>
+          <option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+          <option value="newest">Newest</option>
+          <option value="rating">Highest rated</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </form>
+
+    <p id="count" role="status"></p>
+    <p id="load-error" role="status" hidden>Visitor reviews can’t be loaded right now. Please try again later.</p>
+    <div id="reviews"></div>
+
+    <section id="write" aria-labelledby="write-title">
+      <h2 id="write-title">Write a review</h2>
+      <p>Every review is checked before it appears here. Please leave out your child’s name and other personal details.</p>
+      <p id="not-connected" class="note" hidden>This form isn’t connected yet, so reviews can’t be sent.</p>
+
+      <form id="review-form">
+        <div class="field">
+          <label for="r-pick">Tonie</label>
+          <select id="r-pick" required>
+            <option value="">Choose</option>
+            <option value="other">Not on the list</option>
+          </select>
+        </div>
+        <div class="field" id="other-name" hidden>
+          <label for="r-name">Name of the Tonie</label>
+          <input id="r-name" name="name" maxlength="100" autocomplete="off">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="r-type">Type</label>
+            <select id="r-type" name="type" required>
+              <option value="">Choose</option>
+              <option>Stories</option><option>Songs</option><option>Learning</option><option>Creative</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-rating">Rating</label>
+            <select id="r-rating" name="rating" required>
+              <option value="">Choose</option>
+              <option value="5">5 out of 5</option><option value="4">4 out of 5</option>
+              <option value="3">3 out of 5</option><option value="2">2 out of 5</option>
+              <option value="1">1 out of 5</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="r-age">Best from age</label>
+            <input id="r-age" name="min_age" type="number" min="1" max="12" step="1" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="r-review">Your review</label>
+          <textarea id="r-review" name="review" rows="5" minlength="20" maxlength="2000" aria-describedby="r-review-help" required></textarea>
+          <small id="r-review-help">At least 20 characters.</small>
+        </div>
+        <div class="field">
+          <label for="r-good">What was good? (optional)</label>
+          <input id="r-good" name="good" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="r-less">What was less good? (optional)</label>
+          <input id="r-less" name="less_good" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="r-author">Nickname to show (optional)</label>
+          <input id="r-author" name="author" maxlength="40" autocomplete="nickname">
+        </div>
+        <div class="trap" aria-hidden="true">
+          <label for="r-website">Leave this empty</label>
+          <input id="r-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="button" type="submit">Send review</button>
+        <p id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>This is an independent site. It isn't run or endorsed by tonies. Tonies and Toniebox are trademarks of their owner.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="tonies.js"></script>
+  <script src="reviews.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
